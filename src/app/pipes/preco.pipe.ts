@@ -6,10 +6,23 @@
 // Aparece em: Lista e Favoritos (card do produto) e Detalhes.
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({ name: 'preco' })
+@Pipe({ 
+  name: 'preco' 
+})
+
 export class PrecoPipe implements PipeTransform {
+
   transform(valorEmDolar: number, cotacao: number = 5.5): string {
+    if (
+      valorEmDolar == null ||
+      !Number.isFinite(valorEmDolar) ||
+      !Number.isFinite(cotacao) ||
+      cotacao <= 0
+    ) {
+      return 'Preço indisponível';
+    }
     const emReais = valorEmDolar * cotacao;
     return emReais.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
   }
 }

@@ -6,10 +6,17 @@
 // Aparece em: Lista e Favoritos (título do card).
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({ name: 'resumo' })
+@Pipe({ 
+  name: 'resumo' 
+})
+
 export class ResumoPipe implements PipeTransform {
   transform(texto: string, limite: number = 50): string {
     if (!texto) return '';
-    return texto.length > limite ? texto.substring(0, limite).trim() + '...' : texto;
+
+    if (texto.length > limite) {
+      return texto.substring(0, limite) + '...';
+    }
+    return texto;
   }
 }

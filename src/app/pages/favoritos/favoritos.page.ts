@@ -99,7 +99,9 @@ export class FavoritosPage implements OnInit {
   }
 
   alternarFavorito(evento: Event, id: number): void {
-    evento.stopPropagation(); // evita abrir a página Detalhes ao clicar no coração
+    // evita abrir a página Detalhes ao clicar no coração:
+    evento.stopPropagation(); // o clique não chega ao [routerLink] do card
+    evento.preventDefault(); // e o link (<a>) que o ion-card cria por dentro não é seguido
     this.favoritos.alternar(id);
   }
 }

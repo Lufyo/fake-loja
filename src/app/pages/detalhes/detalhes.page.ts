@@ -3,7 +3,7 @@
 // PONTO EXTRA: recebe o :id da rota ('detalhes/:id'), enviado pela página Lista.
 // Fluxo: clicou no card na Lista -> rota /detalhes/5 -> aqui lemos o 5 com ActivatedRoute
 //        -> chamamos o GET buscarPorId(5) -> mostramos o produto.
-// Usa os blocos @if / @else, pipes built-in (currency, number, uppercase)
+// Usa os blocos @if / @else e @defer (produtos relacionados), pipes built-in (currency, number, uppercase)
 // e as pipes/diretivas personalizadas.
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -25,6 +25,7 @@ import { ProdutosService } from '../../services/produtos.service';
 import { FavoritosService } from '../../services/favoritos.service';
 import { CurrencyPipe, DecimalPipe, UpperCasePipe } from '../../pipes/builtin.pipes';
 import { PrecoPipe } from '../../pipes/preco.pipe';
+import { RelacionadosComponent } from '../../components/relacionados/relacionados.component';
 import { AvaliacaoCorDirective } from '../../directives/avaliacao-cor.directive';
 
 @Component({
@@ -37,6 +38,7 @@ import { AvaliacaoCorDirective } from '../../directives/avaliacao-cor.directive'
     UpperCasePipe,
     PrecoPipe,
     AvaliacaoCorDirective,
+    RelacionadosComponent,
     IonHeader,
     IonToolbar,
     IonTitle,

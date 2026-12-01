@@ -95,3 +95,22 @@ ion-button {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* ---------- Produtos relacionados (bloco @defer) ---------- */
+.relacionados {
+  margin-top: 32px;
+}
+
+.relacionados h3 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* reserva espaço enquanto a seção não carrega */
+.espera {
+  min-height: 200px;
+  margin: 0;
+  color: rgba(26, 31, 61, 0.7);
+}

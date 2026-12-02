@@ -24,12 +24,13 @@ Se o grupo tiver 5 pessoas, a Pessoa 1 assume também a parte da Pessoa 6.
 - **Tradução:** a API responde em inglês. O service usa `.pipe(map(...))` para trocar título, descrição e categoria pelas versões em português guardadas em `src/app/data/traducoes.ts`. Em `listarPorCategoria`, o nome em português é convertido de volta para o original, que é o que a API entende.
 - **Catálogo:** `src/app/data/produtos-extras.ts` lista os 4 produtos da API que a loja não mostra (ids 4, 7, 12 e 19) e 6 produtos próprios (ids 101 a 106, com ilustrações em `public/produtos/` e a categoria nova "casa"). O service junta tudo; os 4 GETs continuam os mesmos.
 
-## Pessoa 3: Detalhes + parâmetro de rota (1 ponto extra)
+## Pessoa 3: Detalhes + parâmetro de rota (1 ponto extra + bloco @if)
 - **O que faz:** ao clicar num card da Lista, a rota `/detalhes/:id` leva o id do produto até a página Detalhes, que busca e mostra aquele produto.
 - **Código:**
   - Envio do id: `lista.page.html` -> `[routerLink]="['/detalhes', p.id]"`
   - Rota: `app.routes.ts` -> `detalhes/:id`
   - Leitura do id: `detalhes.page.ts` -> `route.snapshot.paramMap.get('id')`
+  - Bloco `@if`: `detalhes.page.html` (carregando / erro / produto / texto do botão) e `lista.page.html` (carregando / erro / lista)
 - **Na tela:** clique em qualquer produto; a URL muda para `/detalhes/5` e a página mostra o produto 5.
 
 ## Pessoa 4: Pipes (1 ponto: 2 personalizadas + 2 built-in)
@@ -44,16 +45,11 @@ Se o grupo tiver 5 pessoas, a Pessoa 1 assume também a parte da Pessoa 6.
 - **Na tela:** preços em reais nos cards, título cortado, categoria com iniciais maiúsculas, nome da loja em maiúsculas.
 - **Explicar:** a pipe só transforma o que aparece, o dado original não muda; e precisa estar no `imports` do componente.
 
-## Pessoa 5: Diretivas personalizadas + blocos @switch e @defer (0,5 + 0,5 + 0,5 ponto)
+## Pessoa 5: Diretivas personalizadas + bloco @for (0,5 + 0,5 ponto)
 - **Personalizadas:** `src/app/directives/destaque.directive.ts` (usa `@HostListener`: o card cresce no hover) e `src/app/directives/avaliacao-cor.directive.ts` (usa `@HostBinding`: nota verde, laranja ou vermelha).
-- **Bloco `@switch`:** `lista.page.html`. Compara o signal `estado()` (em `lista.page.ts`) e mostra um `@case`: carregando, erro ou, no `@default`, a lista.
-- **Bloco `@defer`:** `detalhes.page.html`, na seção "Produtos relacionados" (`src/app/components/relacionados/`). Com `on viewport`, o código do componente só é baixado quando a seção entra na tela. `@placeholder` aparece antes, `@loading` durante o download e `@error` se o download falhar.
-- **Na tela:**
-  - Diretivas: passe o mouse num card da Lista (cresce e ganha sombra); a nota com estrela muda de cor conforme o valor.
-  - `@switch`: abra a Lista (carregando, depois os cards). Para ver o erro, deixe a rede em "Offline" (F12 > Network) e troque de categoria.
-  - `@defer`: abra um produto em formato celular, com F12 > Network > JS aberto, e role até o fim: aparece o download de um arquivo novo.
-- **Explicar:** diretiva de atributo muda o comportamento ou o visual do elemento onde foi colocada; os blocos decidem o que existe na tela: o `@switch` escolhe uma opção entre várias pelo valor, e o `@defer` adia o carregamento de uma parte da página.
-- **Configuração:** `"hmr": false` no `angular.json`, porque com HMR o `ng serve` baixa o código do `@defer` antes da hora. `IonicRouteStrategy` em `app.config.ts` faz um relacionado abrir a página do produto clicado.
+- **Bloco `@for`:** `lista.page.html` (cards de produtos e abas de categoria) e `favoritos.page.html` (cards dos favoritos), sempre com `track`.
+- **Na tela:** passe o mouse num card da Lista (cresce e ganha sombra); a nota com estrela muda de cor conforme o valor.
+- **Explicar:** diretiva de atributo muda o comportamento ou o visual do elemento onde foi colocada.
 
 ## Pessoa 6: Service de favoritos + página Favoritos (1 ponto do service)
 - **O que faz:** `FavoritosService` guarda os produtos favoritos e salva no `localStorage` (não usa API: é a "outra funcionalidade" do requisito dos 2 services).
@@ -70,8 +66,8 @@ Se o grupo tiver 5 pessoas, a Pessoa 1 assume também a parte da Pessoa 6.
 | 2 pipes custom + 2 built-in | 1 | `pipes/` + `titlecase`, `uppercase` |
 | 2 services (HttpClient + outra funcionalidade) | 2 | `produtos.service.ts`, `favoritos.service.ts` |
 | 2 diretivas custom | 0,5 | `directives/` |
-| `@switch` (`@if` e `@for` não contam) | 0,5 | Lista, Produtos relacionados |
-| `@defer` | 0,5 | Detalhes (Produtos relacionados) |
+| `@if` | 0,5 | Lista, Detalhes, Home, Favoritos |
+| `@for` | 0,5 | Lista, Favoritos |
 | Parâmetro por rota (extra) | 1 | `detalhes/:id` |
 
 ## Como rodar

@@ -1,8 +1,8 @@
-// RESPONSÁVEL: Pessoa 2 (consumo da API) + Pessoa 5 (@switch, @for e diretivas) + Pessoa 6 (favoritos)
+// RESPONSÁVEL: Pessoa 2 (consumo da API) + Pessoa 5 (@for e diretivas) + Pessoa 6 (favoritos)
 //
 // Página Lista: busca os produtos na API, filtra por categoria e por texto.
 // Usa: ProdutosService (GET), FavoritosService, pipes (preco, resumo, titlecase, number),
-//      diretivas (appDestaque, appAvaliacaoCor) e blocos @switch / @for.
+//      diretivas (appDestaque, appAvaliacaoCor) e blocos @if / @for.
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -79,12 +79,6 @@ export class ListaPage implements OnInit {
   carregando = signal(true);
   erro = signal(false);
 
-  // o que a tela mostra agora: é o valor que o bloco @switch compara em lista.page.html
-  estado = computed<'carregando' | 'erro' | 'pronto'>(() => {
-    if (this.carregando()) return 'carregando';
-    return this.erro() ? 'erro' : 'pronto';
-  });
-
   // lista que aparece na tela: produtos filtrados pelo texto da busca
   filtrados = computed(() => {
     const termo = this.busca().toLowerCase().trim();
@@ -134,9 +128,7 @@ export class ListaPage implements OnInit {
   }
 
   alternarFavorito(evento: Event, id: number): void {
-    // evita abrir a página Detalhes ao clicar no coração:
-    evento.stopPropagation(); // o clique não chega ao [routerLink] do card
-    evento.preventDefault(); // e o link (<a>) que o ion-card cria por dentro não é seguido
+    evento.stopPropagation(); // evita abrir a página Detalhes ao clicar no coração
     this.favoritos.alternar(id);
   }
 }

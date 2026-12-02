@@ -52,23 +52,6 @@
           Adicionar aos favoritos
         }
       </ion-button>
-
-      <section class="relacionados">
-        <h3>Produtos relacionados</h3>
-        <!-- Bloco @defer: só baixa e cria <app-relacionados> quando a seção entra na tela -->
-        @defer (on viewport) {
-          <app-relacionados [produto]="p" />
-        } @placeholder {
-          <!-- antes de a seção entrar na tela -->
-          <p class="espera">Role para ver os produtos relacionados.</p>
-        } @loading (minimum 500ms) {
-          <!-- enquanto o código é baixado (no mínimo 500ms, para não piscar) -->
-          <p class="espera">Carregando produtos relacionados...</p>
-        } @error {
-          <!-- se o código não puder ser baixado -->
-          <p class="espera">Não foi possível abrir esta seção.</p>
-        }
-      </section>
     </div>
   }
 </ion-content>
